@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cortana HUD - Watch Face Format v1 (Wear OS 4 / API 33+, Galaxy Watch 6)
+  Canvas 450x450. Dati vivi da sorgenti WFF v1:
+  [HEART_RATE], [BATTERY_PERCENT], [DAY_OF_WEEK_S], [DAY], [MONTH_S].
+  Nota: WFF non espone la frequenza cardiaca a riposo dell'ultima notte
+  (nessuna sorgente dedicata nella reference SourceType): lo strumento FC
+  mostra solo il valore istantaneo, senza dati inventati.
+-->
+<WatchFace width="450" height="450">
+    <Scene>
+
+        <!-- Sfondo HUD (figura olografica + cornice + strumenti vuoti) -->
+        <PartImage x="0" y="0" width="450" height="450" name="background">
+            <Variant mode="AMBIENT" target="alpha" value="55" />
+            <Image resource="background" />
+        </PartImage>
+
+        <!-- Archi analogici degli strumenti (sotto i numeri) -->
+        <Group x="0" y="0" width="450" height="450" name="gauges">
+            <Variant mode="AMBIENT" target="alpha" value="110" />
+            <PartDraw x="0" y="0" width="450" height="450" name="hr_arc">
+                <Arc centerX="137" centerY="349" width="84" height="84"
+                     startAngle="225" endAngle="225" direction="CLOCKWISE">
+                    <Transform target="endAngle"
+                        value="225 + 270 * ((clamp([HEART_RATE], 40, 180) - 40) / 140)" />
+                    <Stroke color="#ff5470" thickness="6" cap="ROUND" />
+                </Arc>
+            </PartDraw>
+            <PartDraw x="0" y="0" width="450" height="450" name="battery_arc">
+                <Arc centerX="313" centerY="349" width="84" height="84"
+                     startAngle="225" endAngle="225" direction="CLOCKWISE">
+                    <Transform target="endAngle"
+                        value="225 + 2.7 * clamp([BATTERY_PERCENT], 0, 100)" />
+                    <Stroke color="#35d07f" thickness="6" cap="ROUND" />
+                </Arc>
+            </PartDraw>
+        </Group>
+
+        <!-- Ora digitale -->
+        <DigitalClock x="25" y="188" width="400" height="82">
+            <TimeText x="0" y="0" width="400" height="82" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="@font/black_ops" size="68" color="#dff4ff" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- Data -->
+        <PartText x="75" y="266" width="300" height="30" name="date">
+            <Variant mode="AMBIENT" target="alpha" value="150" />
+            <Text align="CENTER">
+                <Font family="@font/black_ops" size="19" color="#ffb340">
+                    <Upper>
+                        <Template>%s %d %s
+                            <Parameter expression="[DAY_OF_WEEK_S]" />
+                            <Parameter expression="[DAY]" />
+                            <Parameter expression="[MONTH_S]" />
+                        </Template>
+                    </Upper>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Strumento sinistro: frequenza cardiaca istantanea -->
+        <PartText x="82" y="322" width="110" height="42" name="heart_rate">
+            <Variant mode="AMBIENT" target="alpha" value="150" />
+            <Text align="CENTER">
+                <Font family="@font/black_ops" size="32" color="#ff8fa3">
+                    <Template>%d
+                        <Parameter expression="round([HEART_RATE])" />
+                    </Template>
+                </Font>
+            </Text>
+        </PartText>
+        <PartText x="82" y="364" width="110" height="20" name="heart_rate_label">
+            <Variant mode="AMBIENT" target="alpha" value="110" />
+            <Text align="CENTER">
+                <Font family="@font/black_ops" size="13" color="#ffb3c0">FC BPM</Font>
+            </Text>
+        </PartText>
+
+        <!-- Strumento destro: batteria -->
+        <PartText x="258" y="322" width="110" height="42" name="battery">
+            <Variant mode="AMBIENT" target="alpha" value="150" />
+            <Text align="CENTER">
+                <Font family="@font/black_ops" size="28" color="#7dffb0">
+                    <Template>%d%%
+                        <Parameter expression="[BATTERY_PERCENT]" />
+                    </Template>
+                </Font>
+            </Text>
+        </PartText>
+        <PartText x="258" y="364" width="110" height="20" name="battery_label">
+            <Variant mode="AMBIENT" target="alpha" value="110" />
+            <Text align="CENTER">
+                <Font family="@font/black_ops" size="13" color="#a8ffc4">BATTERIA</Font>
+            </Text>
+        </PartText>
+
+    </Scene>
+</WatchFace>

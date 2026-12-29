@@ -1,0 +1,17 @@
+# Build e artefatti
+build/
+*.apk
+*.aab
+
+# Firma: mai nel repository
+*.keystore
+*.jks
+.keystore-password
+
+# SDK / strumenti locali
+android-sdk/
+tools/
+local.properties
+
+# Sistema
+.DS_Store
